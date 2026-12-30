@@ -60,6 +60,14 @@
       justify-content: center;
       padding: 12px;
     }
+    .btn-pdf {
+      background: var(--ink);
+      color: #fff;
+      width: 100%;
+      justify-content: center;
+      padding: 12px;
+      margin-top: 8px;
+    }
     .badge-count {
       background: var(--accent);
       color: var(--ink);
@@ -260,12 +268,50 @@
       z-index: 60;
     }
     .toast.show { opacity: 1; }
+    #pdf-print-sheet { display: none; }
+    @media print {
+      body > *:not(#pdf-print-sheet) { display: none !important; }
+      #pdf-print-sheet {
+        display: block !important;
+        padding: 24px;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        color: #0f172a;
+      }
+      .pdf-head {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+      }
+      .pdf-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0 18px;
+        font-size: 13px;
+      }
+      .pdf-table th, .pdf-table td {
+        border: 1px solid #cbd5e1;
+        padding: 8px 10px;
+        text-align: left;
+      }
+      .pdf-table th { background: #f1f5f9; }
+      .pdf-total { text-align: right; font-size: 17px; font-weight: 800; margin-top: 8px; }
+      .pdf-note { margin-top: 10px; font-size: 13px; color: #334155; }
+      .pdf-foot {
+        margin-top: 24px;
+        font-size: 12px;
+        color: #64748b;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 10px;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="./index.html">
+      <a class="brand" href="/katalog/">
         <h1 id="brand-name">Berkah Jaya</h1>
         <p>Katalog &amp; Estimasi Paket Mezzanine</p>
       </a>
@@ -278,14 +324,14 @@
   <main class="wrap">
     <section class="hero">
       <h2>Semua Paket &amp; Layanan</h2>
-      <p>Pilih kategori atau klik produk untuk melihat detail, atur ukuran, lalu kirim estimasi ke WhatsApp.</p>
+      <p>Pilih kategori atau klik produk untuk melihat detail, atur ukuran, lalu kirim estimasi ke WhatsApp atau simpan PDF.</p>
     </section>
 
     <nav class="filters" aria-label="Kategori Katalog">
-      <a class="filter-btn active" href="./index.html">Semua</a>
-      <a class="filter-btn" href="./paket-utama/">Paket Utama</a>
-      <a class="filter-btn" href="./tangga-railing/">Tangga &amp; Railing</a>
-      <a class="filter-btn" href="./tambahan/">Tambahan</a>
+      <a class="filter-btn active" href="/katalog/">Semua</a>
+      <a class="filter-btn" href="/katalog/paket-utama/">Paket Utama</a>
+      <a class="filter-btn" href="/katalog/tangga-railing/">Tangga &amp; Railing</a>
+      <a class="filter-btn" href="/katalog/tambahan/">Tambahan</a>
     </nav>
 
     <div class="grid" id="product-grid"></div>
@@ -306,12 +352,14 @@
         <strong id="cart-total" style="font-size:18px;">Rp 0</strong>
       </div>
       <button type="button" class="btn btn-wa" onclick="checkoutWhatsApp()">Pesan / Konsultasi via WhatsApp</button>
+      <button type="button" class="btn btn-pdf" onclick="saveToPDF()">Save to PDF</button>
     </div>
   </aside>
 
   <div class="toast" id="toast">Ditambahkan ke keranjang</div>
+  <div id="pdf-print-sheet"></div>
 
-  <script src="./data.js"></script>
+  <script src="/katalog/data.js"></script>
   <script>
     const CFG = window.BERKAH_JAYA_CONFIG || {
       name: "Berkah Jaya",
@@ -334,25 +382,30 @@
       e.classList.add("show");
       setTimeout(() => e.classList.remove("show"), 1800);
     };
+    const escapeHtml = (s) => String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
 
     function renderProducts() {
       document.getElementById("product-grid").innerHTML = PRODUCTS.map((p) => {
         const hasImg = Boolean(p.image);
-        const imgSrc = hasImg ? "./" + encodeURI(p.image) : "";
+        const imgSrc = hasImg ? "/katalog/" + encodeURI(p.image) : "";
         return `
-          <article class="card" onclick="location.href='./detail.html?id=${encodeURIComponent(p.id)}'">
+          <article class="card" onclick="location.href='/katalog/detail.html?id=${encodeURIComponent(p.id)}'">
             <div class="thumb ${hasImg ? "" : "hidden-img"}" style="background:${p.color};">
-              ${p.badge ? `<span class="tag">${p.badge}</span>` : ""}
-              ${hasImg ? `<img src="${imgSrc}" alt="${p.name}" onerror="this.parentElement.classList.add('hidden-img')" />` : ""}
-              <span>${p.label}</span>
+              ${p.badge ? `<span class="tag">${escapeHtml(p.badge)}</span>` : ""}
+              ${hasImg ? `<img src="${imgSrc}" alt="${escapeHtml(p.name)}" onerror="this.parentElement.classList.add('hidden-img')" />` : ""}
+              <span>${escapeHtml(p.label)}</span>
             </div>
             <div class="card-body">
-              <span class="cat">${p.category}</span>
-              <h3>${p.name}</h3>
-              <p class="desc">${p.description}</p>
+              <span class="cat">${escapeHtml(p.category)}</span>
+              <h3>${escapeHtml(p.name)}</h3>
+              <p class="desc">${escapeHtml(p.description)}</p>
               <div class="card-foot">
-                <div><div class="price">${rp(p.price)}</div><div class="unit">per ${p.unit}</div></div>
-                <button type="button" class="btn btn-dark" onclick="event.stopPropagation(); addToCart('${p.id}', 1)">+ Tambah</button>
+                <div><div class="price">${rp(p.price)}</div><div class="unit">per ${escapeHtml(p.unit)}</div></div>
+                <button type="button" class="btn btn-dark" onclick="event.stopPropagation(); addToCart('${encodeURIComponent(p.id)}', 1)">+ Tambah</button>
               </div>
             </div>
           </article>
@@ -360,7 +413,8 @@
       }).join("");
     }
 
-    function addToCart(id, qty) {
+    function addToCart(encodedId, qty) {
+      const id = decodeURIComponent(encodedId);
       const f = cart.find((i) => i.id === id);
       if (f) f.qty += qty;
       else cart.push({ id, qty });
@@ -394,14 +448,14 @@
         return `
           <div class="cart-row">
             <div class="cart-row-top">
-              <span>${p.name}</span>
+              <span>${escapeHtml(p.name)}</span>
               <button type="button" class="filter-btn" style="padding:2px 8px;" onclick="updateCartQty('${p.id}', -${item.qty})">Hapus</button>
             </div>
-            <div class="unit">${rp(p.price)} / ${p.unit}</div>
+            <div class="unit">${rp(p.price)} / ${escapeHtml(p.unit)}</div>
             <div class="cart-row-foot">
               <div class="qty-box">
                 <button type="button" onclick="updateCartQty('${p.id}', -1)">-</button>
-                <input type="text" readonly value="${item.qty} ${p.unit}" />
+                <input type="text" readonly value="${item.qty} ${escapeHtml(p.unit)}" />
                 <button type="button" onclick="updateCartQty('${p.id}', 1)">+</button>
               </div>
               <strong>${rp(sub)}</strong>
@@ -433,7 +487,8 @@
       if (note) lines.push(`Catatan: ${note}`);
       window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
     }
-    function exportEstimasiPDF() {
+
+    function saveToPDF() {
       if (!cart.length) return toast("Keranjang masih kosong");
       const note = document.getElementById("customer-note").value.trim();
       const tanggal = new Date().toLocaleDateString("id-ID", {
@@ -448,9 +503,9 @@
         return `
           <tr>
             <td>${idx + 1}</td>
-            <td><strong>${p.name}</strong><br><span style="color:#64748b;font-size:12px;">${p.category}</span></td>
-            <td>${item.qty} ${p.unit}</td>
-            <td>${rp(p.price)} / ${p.unit}</td>
+            <td><strong>${escapeHtml(p.name)}</strong><br><span style="color:#64748b;font-size:12px;">${escapeHtml(p.category)}</span></td>
+            <td>${item.qty} ${escapeHtml(p.unit)}</td>
+            <td>${rp(p.price)} / ${escapeHtml(p.unit)}</td>
             <td style="text-align:right;"><strong>${rp(sub)}</strong></td>
           </tr>
         `;
@@ -460,7 +515,7 @@
       sheet.innerHTML = `
         <div class="pdf-head">
           <div>
-            <h2 style="margin:0;">${CFG.name}</h2>
+            <h2 style="margin:0;">${escapeHtml(CFG.name)}</h2>
             <div style="font-size:12px;color:#475569;">Jl. Sukasari No.113, Cimari, Cikoneng, Ciamis · WA 0821-3059-2290</div>
           </div>
           <div style="text-align:right;font-size:12px;">
@@ -481,7 +536,7 @@
           <tbody>${rows}</tbody>
         </table>
         <div class="pdf-total">Estimasi Total: ${rp(grand)}</div>
-        ${note ? `<div class="pdf-note"><strong>Catatan / Lokasi Proyek:</strong> ${note}</div>` : ""}
+        ${note ? `<div class="pdf-note"><strong>Catatan / Lokasi Proyek:</strong> ${escapeHtml(note)}</div>` : ""}
         <div class="pdf-foot">
           Harga bersifat estimasi awal (menyesuaikan survei lokasi, akses material, dan kesepakatan termin/skema pembayaran).
         </div>
