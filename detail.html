@@ -5,222 +5,132 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Detail Paket — Berkah Jaya</title>
   <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --accent: #f59e0b;
-      --wa: #16a34a;
+    :root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#f59e0b;--wa:#16a34a}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    .wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px}
+    header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+    .brand{text-decoration:none;color:var(--ink)}
+    .brand h1{margin:0;font-size:20px}.brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+    .btn{border:0;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+    .btn-dark{background:var(--ink);color:#fff}.btn-light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .btn-wa{background:var(--wa);color:#fff;width:100%;justify-content:center;padding:12px 16px;margin-top:10px}
+    .badge-count{background:var(--accent);color:var(--ink);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800}
+    .top-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:22px 0 16px}
+    .crumb{font-size:13px;color:var(--muted)}
+    .box{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+    .photo{position:relative;border-radius:14px;overflow:hidden;min-height:290px;background:#1e293b;color:#fff;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;font-size:21px;font-weight:700}
+    .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .photo.no-img img{display:none}
+    .tag{position:absolute;top:12px;left:12px;z-index:2;background:var(--accent);color:var(--ink);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+    .cat{font-size:12px;color:var(--muted)}
+    h2{margin:6px 0 8px;font-size:24px;line-height:1.25}
+    .price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+    .price{font-size:24px;font-weight:800}.unit{font-size:13px;color:var(--muted)}
+    .desc{margin:0;color:#475569;font-size:15px;line-height:1.6}
+    .spec-box{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
+    .spec-box strong{font-size:12px;text-transform:uppercase;color:#334155}
+    .spec-box ul{margin:8px 0 0;padding-left:18px;color:#334155;font-size:14px}.spec-box li{margin-bottom:6px}
+    .payment-note{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:16px}
+    .action-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .qty-box{display:flex;align-items:center;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
+    .qty-box button{width:38px;height:42px;border:0;background:transparent;font-weight:700;font-size:16px;cursor:pointer}
+    .qty-box input{width:62px;text-align:center;border:0;font-weight:700;font-size:14px}
+    .subtotal-box{margin-top:14px;padding:12px 14px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:14px}
+    .note-input{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;margin-top:12px}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:60}
+    .toast.show{opacity:1}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html"><h1 id="brand-name">Berkah Jaya</h1><p>Detail Paket &amp; Estimasi Mezzanine</p></a>
+      <a class="btn btn-dark" href="./index.html"><span>Keranjang</span><span class="badge-count" id="cart-badge">0</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="top-bar">
+      <a class="btn btn-light" href="./index.html">&larr; Kembali ke Katalog</a>
+      <span class="crumb" id="crumb"></span>
+    </div>
+    <section class="box">
+      <div class="photo no-img" id="photo-box">
+        <span class="tag" id="badge" style="display:none;"></span>
+        <img id="img" src="" alt="" />
+        <span id="label"></span>
+      </div>
+      <div>
+        <span class="cat" id="cat"></span>
+        <h2 id="name"></h2>
+        <div class="price-row"><span class="price" id="price"></span><span class="unit" id="unit"></span></div>
+        <p class="desc" id="desc"></p>
+        <div class="spec-box"><strong>Spesifikasi &amp; Termasuk di Paket:</strong><ul id="specs"></ul></div>
+        <div class="payment-note"><strong>Skema Pembayaran:</strong> Tersedia konsultasi termin bertahap / opsi tanpa DP (menyesuaikan survei &amp; kesepakatan proyek).</div>
+        <div class="action-row">
+          <div class="qty-box">
+            <button type="button" onclick="stepQty(-1)">-</button>
+            <input id="qty" type="number" min="1" value="1" oninput="updateSubtotal()" />
+            <button type="button" onclick="stepQty(1)">+</button>
+          </div>
+          <button type="button" class="btn btn-dark" style="flex:1;justify-content:center;padding:12px 16px;" onclick="addToCart()">+ Masukkan ke Keranjang</button>
+        </div>
+        <div class="subtotal-box"><span style="color:#475569;">Estimasi Paket Ini</span><strong id="subtotal" style="font-size:17px;">Rp 0</strong></div>
+        <input id="note" class="note-input" type="text" placeholder="Catatan / lokasi proyek (contoh: Cikarang, Bekasi, Ciamis, 3x3 m)" />
+        <button type="button" class="btn btn-wa" onclick="orderWhatsApp()">Pesan / Konsultasi via WhatsApp</button>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast">Ditambahkan ke keranjang</div>
+  <script>
+    const STORE={name:"Berkah Jaya",wa:"6282130592290"};
+    const PRODUCTS=[
+      {id:"mzn-hemat",name:"Paket Mezzanine Besi Hollow (Ekonomis)",category:"Paket Utama",unit:"m²",price:1650000,badge:"Terlaris",color:"#1e293b",label:"Hollow + Multiplek",image:"./mezzaninehow1.jpeg",description:"Rangka besi hollow 40x80 & 40x40, lantai multiplek 18mm + finishing cat dasar.",specs:["Rangka besi hollow 40x80 & 40x40","Alas lantai multiplek 18mm","Finishing cat dasar anti karat","Termasuk pemasangan"]},
+      {id:"mzn-standar",name:"Paket Mezzanine WF / Kanal C (Standar)",category:"Paket Utama",unit:"m²",price:2150000,badge:"Rekomendasi",color:"#0f766e",label:"WF / Kanal C + GRC",image:"",description:"Struktur baja kokoh, lantai GRC board 15mm / kalsifloor, minim getar.",specs:["Struktur baja WF / Kanal C","Lantai GRC board 15mm / kalsifloor","Konstruksi minim getar","Termasuk pemasangan"]},
+      {id:"mzn-kayu",name:"Paket Mezzanine Industrial (Lantai Kayu)",category:"Paket Utama",unit:"m²",price:2650000,badge:"Premium",color:"#78350f",label:"Industrial Kayu",image:"",description:"Rangka baja ekspos finishing doff, lantai parket/kayu solid.",specs:["Rangka ekspos hitam doff","Lantai kayu / parket","Las rapi & presisi","Termasuk pemasangan"]},
+      {id:"tangga-lurus",name:"Tangga Besi Lurus",category:"Tangga & Railing",unit:"unit",price:4500000,badge:"",color:"#334155",label:"Tangga Besi",image:"",description:"Tinggi maksimal 3 meter, lebar 70-80 cm, sudah termasuk pasang.",specs:["Tinggi maks 3 m","Lebar 70-80 cm","Rangka hollow + pijakan kayu"]},
+      {id:"railing-kamper-4x6",name:"Railing Tangga Minimalis Industrial – Hollow Hitam & Handrail Kayu Kamper 4×6 cm",category:"Tangga & Railing",unit:"m¹",price:800000,badge:"Baru",color:"#27272a",label:"Railing Kayu Kamper",image:"./Railing Tangga Minimalis Besi Hollow dengan Pegangan Kayu Kamper 4x6cm (1).jpeg",description:"Paduan rangka besi hollow hitam doff dengan pegangan kayu kamper solid 40×60 mm yang hangat dan nyaman digenggam.",specs:["Handrail kayu kamper solid 40×60 mm","Tiang hollow 40×40×1,4 mm","Jari-jari hollow 20×40×1,4 mm / 20×20×1,4 mm (opsional)","Termasuk jasa pemasangan"]},
+      {id:"railing-besi",name:"Railing Pengaman Minimalis Full Besi",category:"Tangga & Railing",unit:"m¹",price:450000,badge:"",color:"#475569",label:"Railing 90cm",image:"",description:"Tinggi 90 cm, desain minimalis, cat anti karat.",specs:["Tinggi 90 cm","Desain vertikal/horizontal","Cat anti karat"]},
+      {id:"finishing-vinyl",name:"Upgrade Finishing Lantai Vinyl / SPC",category:"Tambahan",unit:"m²",price:220000,badge:"",color:"#92400e",label:"Vinyl / SPC",image:"",description:"Motif kayu hangat, tahan air, mudah dibersihkan.",specs:["Tahan air","Pilihan motif kayu","Termasuk pasang"]}
+    ];
+    const id=new URLSearchParams(location.search).get("id")||"mzn-hemat";
+    const item=PRODUCTS.find(p=>p.id===id)||PRODUCTS[0];
+    let cart=[];try{cart=JSON.parse(localStorage.getItem("mezzanine_cart")||"[]");if(!Array.isArray(cart))cart=[];}catch(_){cart=[]}
+    const rp=n=>"Rp "+Number(n||0).toLocaleString("id-ID");
+    const toast=m=>{const e=document.getElementById("toast");e.textContent=m;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),1800)};
+    const renderBadge=()=>document.getElementById("cart-badge").textContent=cart.reduce((s,i)=>s+(Number(i.qty)||0),0);
+    const getQty=()=>{const i=document.getElementById("qty");const q=Math.max(1,parseInt(i.value,10)||1);i.value=q;return q};
+    const stepQty=d=>{const i=document.getElementById("qty");i.value=Math.max(1,(parseInt(i.value,10)||1)+d);updateSubtotal()};
+    const updateSubtotal=()=>document.getElementById("subtotal").textContent=rp(item.price*getQty());
+    function addToCart(){
+      const q=getQty(),f=cart.find(i=>i.id===item.id);
+      if(f)f.qty+=q;else cart.push({id:item.id,qty:q});
+      try{localStorage.setItem("mezzanine_cart",JSON.stringify(cart))}catch(_){}
+      renderBadge();toast("Ditambahkan ke keranjang");
     }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
+    function orderWhatsApp(){
+      const q=getQty(),note=document.getElementById("note").value.trim(),total=item.price*q;
+      const lines=[`Halo *${STORE.name}*, saya mau tanya detail paket:`,`*${item.name}* (${q} ${item.unit}) = ${rp(total)}`];
+      if(note)lines.push(`Catatan: ${note}`);
+      window.open(`https://wa.me/${STORE.wa}?text=${encodeURIComponent(lines.join("\n"))}`,"_blank");
     }
-
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 56px; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: #fff;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 0;
-    }
-
-    .brand { text-decoration: none; color: var(--ink); }
-    .brand h1 { margin: 0; font-size: 20px; }
-    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-
-    .btn {
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-dark { background: var(--ink); color: #fff; }
-    .btn-light { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-    .btn-wa { background: var(--wa); color: #fff; width: 100%; justify-content: center; padding: 12px 16px; margin-top: 10px; }
-
-    .badge-count {
-      background: var(--accent);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 22px 0 16px;
-    }
-
-    .crumb { font-size: 13px; color: var(--muted); }
-
-    .detail-box {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 22px;
-    }
-
-    .photo {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      min-height: 290px;
-      background: #1e293b;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      text-align: center;
-      font-size: 22px;
-      font-weight: 700;
-    }
-
-    .photo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .photo.no-img img { display: none; }
-
-    .tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
-      background: var(--accent);
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .cat { font-size: 12px; color: var(--muted); }
-    h2 { margin: 6px 0 8px; font-size: 25px; line-height: 1.25; }
-    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
-    .price { font-size: 25px; font-weight: 800; }
-    .unit { font-size: 13px; color: var(--muted); }
-
-    .desc { margin: 0; color: #475569; font-size: 15px; line-height: 1.6; }
-
-    .spec-box {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin: 16px 0;
-    }
-
-    .spec-box strong { font-size: 12px; text-transform: uppercase; color: #334155; }
-    .spec-box ul { margin: 8px 0 0; padding-left: 18px; color: #334155; font-size: 14px; }
-    .spec-box li { margin-bottom: 6px; }
-
-    .payment-note {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #78350f;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 13px;
-      margin-bottom: 16px;
-    }
-
-    .action-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-
-    .qty-box {
-      display: flex;
-      align-items: center;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      background: #fff;
-    }
-
-    .qty-box button {
-      width: 38px;
-      height: 42px;
-      border: 0;
-      background: transparent;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .qty-box input {
-      width: 62px;
-      text-align: center;
-      border: 0;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .subtotal-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-    }
-
-    .note-input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-top: 12px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ink);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      opacity: 0;
-      pointer-events: none;
-      transition:
+    (function init(){
+      document.title=`${item.name} — ${STORE.name}`;
+      document.getElementById("brand-name").textContent=STORE.name;
+      document.getElementById("crumb").textContent=`${item.category} / ${item.name}`;
+      document.getElementById("cat").textContent=item.category;
+      document.getElementById("name").textContent=item.name;
+      document.getElementById("price").textContent=rp(item.price);
+      document.getElementById("unit").textContent=`/ ${item.unit}`;
+      document.getElementById("desc").textContent=item.description;
+      document.getElementById("specs").innerHTML=(item.specs||[]).map(s=>`<li>${s}</li>`).join("");
+      if(item.badge){const b=document.getElementById("badge");b.textContent=item.badge;b.style.display="inline-block"}
+      const box=document.getElementById("photo-box"),img=document.getElementById("img");
+      box.style.background=item.color;document.getElementById("label").textContent=item.label;
+      if(item.image){img.onload=()=>box.classList.remove("no-img");img.onerror=()=>box.classList.add("no-img");img.src=encodeURI(item.image)}
+      renderBadge();updateSubtotal();
+    })();
+  </script>
+</body>
+</html>
