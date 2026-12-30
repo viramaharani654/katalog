@@ -3,317 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Berkah Jaya — Katalog &amp; Harga Paket Mezzanine</title>
+  <title>Detail Produk — Berkah Jaya</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --accent: #f59e0b;
-      --wa: #16a34a;
+      --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #64748b;
+      --line: #e2e8f0; --accent: #f59e0b; --wa: #16a34a;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: #fff;
-      border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 14px 0;
-    }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 16px 48px; }
+    header { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 0; }
     .brand { text-decoration: none; color: inherit; }
     .brand h1 { margin: 0; font-size: 20px; }
     .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-    .btn {
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-    }
+    .btn { border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
     .btn-dark { background: var(--ink); color: #fff; }
-    .btn-wa {
-      background: var(--wa);
-      color: #fff;
-      width: 100%;
-      justify-content: center;
-      padding: 12px;
-    }
-    .btn-pdf {
-      background: var(--ink);
-      color: #fff;
-      width: 100%;
-      justify-content: center;
-      padding: 12px;
-      margin-top: 8px;
-    }
-    .badge-count {
-      background: var(--accent);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .hero { text-align: center; max-width: 680px; margin: 28px auto 18px; }
-    .hero h2 { margin: 8px 0 6px; font-size: 28px; }
-    .hero p { margin: 0; color: var(--muted); font-size: 14px; }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin: 18px 0 24px;
-    }
-    .filter-btn {
-      background: #fff;
-      color: #334155;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .filter-btn.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-    }
-    .thumb {
-      position: relative;
-      height: 190px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 700;
-      font-size: 19px;
-      text-align: center;
-      padding: 16px;
-      overflow: hidden;
-    }
-    .thumb img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .thumb.hidden-img img { display: none; }
-    .tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 2;
-      background: var(--accent);
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .card-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .cat { font-size: 12px; color: var(--muted); }
-    .card h3 { margin: 4px 0 6px; font-size: 16px; }
-    .desc { margin: 0 0 14px; font-size: 13px; color: #475569; flex: 1; }
-    .card-foot {
-      border-top: 1px solid #f1f5f9;
-      padding-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .price { font-size: 17px; font-weight: 800; }
-    .unit { font-size: 12px; color: var(--muted); }
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      display: none;
-      z-index: 40;
-    }
+    .btn-wa { background: var(--wa); color: #fff; width: 100%; justify-content: center; padding: 12px; }
+    .btn-pdf { background: var(--ink); color: #fff; width: 100%; justify-content: center; padding: 12px; margin-top: 8px; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .badge-count { background: var(--accent); color: var(--ink); border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 800; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; margin: 20px 0 14px; color: #334155; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .detail-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 768px) { .detail-card { grid-template-columns: 1fr; } }
+    .media { position: relative; min-height: 280px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 24px; text-align: center; padding: 24px; overflow: hidden; }
+    .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .media.hidden-img img { display: none; }
+    .tag { position: absolute; top: 14px; left: 14px; z-index: 2; background: var(--accent); color: var(--ink); font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
+    .info { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .cat { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+    .info h2 { margin: 0; font-size: 24px; line-height: 1.25; }
+    .desc { margin: 0; color: #475569; font-size: 14px; line-height: 1.55; }
+    .price-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .price { font-size: 24px; font-weight: 800; }
+    .unit { font-size: 13px; color: var(--muted); }
+    .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+    .qty-box { display: flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; }
+    .qty-box button { width: 38px; height: 38px; border: 0; background: transparent; font-weight: 700; font-size: 16px; cursor: pointer; }
+    .qty-box input { width: 64px; text-align: center; border: 0; font-weight: 700; font-size: 14px; }
+    .actions { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+    .not-found { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 36px 20px; text-align: center; }
+    .backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); display: none; z-index: 40; }
     .backdrop.open { display: block; }
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      height: 100%;
-      width: 100%;
-      max-width: 420px;
-      background: #fff;
-      z-index: 50;
-      transform: translateX(100%);
-      transition: transform 0.25s ease;
-      display: flex;
-      flex-direction: column;
-    }
+    .drawer { position: fixed; top: 0; right: 0; height: 100%; width: 100%; max-width: 420px; background: #fff; z-index: 50; transform: translateX(100%); transition: transform 0.25s ease; display: flex; flex-direction: column; }
     .drawer.open { transform: translateX(0); }
-    .drawer-head {
-      padding: 16px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .drawer-items {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .cart-row {
-      border: 1px solid var(--line);
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .cart-row-top, .cart-row-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .drawer-head { padding: 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-items { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .cart-row { border: 1px solid var(--line); background: #f8fafc; border-radius: 12px; padding: 12px; }
+    .cart-row-top, .cart-row-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .cart-row-foot { margin-top: 10px; }
-    .drawer-foot {
-      padding: 16px;
-      border-top: 1px solid var(--line);
-      background: #f8fafc;
-    }
-    .drawer-foot input {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      margin: 6px 0 12px;
-    }
-    .qty-box {
-      display: flex;
-      align-items: center;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      background: #fff;
-    }
-    .qty-box button {
-      width: 34px;
-      height: 36px;
-      border: 0;
-      background: transparent;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .qty-box input {
-      width: 68px;
-      text-align: center;
-      border: 0;
-      font-weight: 700;
-    }
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ink);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 60;
-    }
+    .drawer-foot { padding: 16px; border-top: 1px solid var(--line); background: #f8fafc; }
+    .drawer-foot input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; margin: 6px 0 12px; }
+    .filter-btn { background: #fff; color: #334155; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60; }
     .toast.show { opacity: 1; }
     #pdf-print-sheet { display: none; }
     @media print {
       body > *:not(#pdf-print-sheet) { display: none !important; }
-      #pdf-print-sheet {
-        display: block !important;
-        padding: 24px;
-        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-        color: #0f172a;
-      }
-      .pdf-head {
-        display: flex;
-        justify-content: space-between;
-        border-bottom: 2px solid #0f172a;
-        padding-bottom: 12px;
-        margin-bottom: 16px;
-      }
-      .pdf-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin: 12px 0 18px;
-        font-size: 13px;
-      }
-      .pdf-table th, .pdf-table td {
-        border: 1px solid #cbd5e1;
-        padding: 8px 10px;
-        text-align: left;
-      }
+      #pdf-print-sheet { display: block !important; padding: 24px; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: #0f172a; }
+      .pdf-head { display: flex; justify-content: space-between; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px; }
+      .pdf-table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+      .pdf-table th, .pdf-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
       .pdf-table th { background: #f1f5f9; }
       .pdf-total { text-align: right; font-size: 17px; font-weight: 800; margin-top: 8px; }
       .pdf-note { margin-top: 10px; font-size: 13px; color: #334155; }
-      .pdf-foot {
-        margin-top: 24px;
-        font-size: 12px;
-        color: #64748b;
-        border-top: 1px solid #e2e8f0;
-        padding-top: 10px;
-      }
+      .pdf-foot { margin-top: 24px; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 10px; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="./index.html">
+      <a class="brand" href="/katalog/">
         <h1 id="brand-name">Berkah Jaya</h1>
-        <p>Katalog &amp; Estimasi Paket Mezzanine</p>
+        <p>Detail Paket &amp; Estimasi Mezzanine</p>
       </a>
       <button type="button" class="btn btn-dark" onclick="toggleCart()">
         <span>Keranjang</span><span class="badge-count" id="cart-badge">0</span>
@@ -322,19 +85,8 @@
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <h2>Semua Paket &amp; Layanan</h2>
-      <p>Pilih kategori atau klik produk untuk melihat detail, atur ukuran, lalu kirim estimasi ke WhatsApp atau simpan PDF.</p>
-    </section>
-
-    <nav class="filters" aria-label="Kategori Katalog">
-      <a class="filter-btn active" href="./index.html">Semua</a>
-      <a class="filter-btn" href="./paket-utama/">Paket Utama</a>
-      <a class="filter-btn" href="./tangga-railing/">Tangga &amp; Railing</a>
-      <a class="filter-btn" href="./tambahan/">Tambahan</a>
-    </nav>
-
-    <div class="grid" id="product-grid"></div>
+    <a class="back-link" href="/katalog/">&larr; Kembali ke Katalog</a>
+    <div id="detail-root"></div>
   </main>
 
   <div class="backdrop" id="cart-backdrop" onclick="toggleCart()"></div>
@@ -359,194 +111,148 @@
   <div class="toast" id="toast">Ditambahkan ke keranjang</div>
   <div id="pdf-print-sheet"></div>
 
-  <script src="./data.js"></script>
+  <script src="/katalog/data.js"></script>
   <script>
-    const CFG = window.BERKAH_JAYA_CONFIG || {
-      name: "Berkah Jaya",
-      whatsapp: "6282130592290",
-      cartKey: "mezzanine_cart"
-    };
+    const CFG = window.BERKAH_JAYA_CONFIG || { name: "Berkah Jaya", whatsapp: "6282130592290", cartKey: "mezzanine_cart" };
     const PRODUCTS = Array.isArray(window.BERKAH_JAYA_PRODUCTS) ? window.BERKAH_JAYA_PRODUCTS : [];
+    const params = new URLSearchParams(window.location.search);
+    const currentId = params.get("id") || "";
+    const product = PRODUCTS.find((p) => p.id === currentId);
+    let selectedQty = 1;
+
     let cart = [];
-    try {
-      cart = JSON.parse(localStorage.getItem(CFG.cartKey) || "[]");
-      if (!Array.isArray(cart)) cart = [];
-    } catch (_) {
-      cart = [];
-    }
+    try { cart = JSON.parse(localStorage.getItem(CFG.cartKey) || "[]"); if (!Array.isArray(cart)) cart = []; } catch (_) { cart = []; }
 
     const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
-    const toast = (m) => {
-      const e = document.getElementById("toast");
-      e.textContent = m;
-      e.classList.add("show");
-      setTimeout(() => e.classList.remove("show"), 1800);
-    };
-    const escapeHtml = (s) => String(s || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    const toast = (m) => { const e = document.getElementById("toast"); e.textContent = m; e.classList.add("show"); setTimeout(() => e.classList.remove("show"), 1800); };
+    const escapeHtml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-    function renderProducts() {
-      document.getElementById("product-grid").innerHTML = PRODUCTS.map((p) => {
-        const hasImg = Boolean(p.image);
-        const imgSrc = hasImg ? "./" + encodeURI(p.image) : "";
-        return `
-          <article class="card" onclick="location.href='./detail.html?id=${encodeURIComponent(p.id)}'">
-            <div class="thumb ${hasImg ? "" : "hidden-img"}" style="background:${p.color};">
-              ${p.badge ? `<span class="tag">${escapeHtml(p.badge)}</span>` : ""}
-              ${hasImg ? `<img src="${imgSrc}" alt="${escapeHtml(p.name)}" onerror="this.parentElement.classList.add('hidden-img')" />` : ""}
-              <span>${escapeHtml(p.label)}</span>
+    function renderDetail() {
+      const root = document.getElementById("detail-root");
+      if (!product) {
+        root.innerHTML = `
+          <div class="not-found">
+            <h2>Produk tidak ditemukan</h2>
+            <p style="color:#64748b;margin-bottom:16px;">ID produk "${escapeHtml(currentId)}" tidak ada di data katalog.</p>
+            <a class="btn btn-dark" href="/katalog/">Lihat Semua Paket</a>
+          </div>`;
+        return;
+      }
+      document.title = `${product.name} — ${CFG.name}`;
+      const hasImg = Boolean(product.image);
+      const imgSrc = hasImg ? "/katalog/" + encodeURI(product.image) : "";
+      root.innerHTML = `
+        <article class="detail-card">
+          <div class="media ${hasImg ? "" : "hidden-img"}" style="background:${product.color || "#334155"};">
+            ${product.badge ? `<span class="tag">${escapeHtml(product.badge)}</span>` : ""}
+            ${hasImg ? `<img src="${imgSrc}" alt="${escapeHtml(product.name)}" onerror="this.parentElement.classList.add('hidden-img')" />` : ""}
+            <span>${escapeHtml(product.label || product.name)}</span>
+          </div>
+          <div class="info">
+            <span class="cat">${escapeHtml(product.category)}</span>
+            <h2>${escapeHtml(product.name)}</h2>
+            <p class="desc">${escapeHtml(product.description)}</p>
+            <div class="price-box">
+              <div class="price">${rp(product.price)}</div>
+              <div class="unit">per ${escapeHtml(product.unit)}</div>
             </div>
-            <div class="card-body">
-              <span class="cat">${escapeHtml(p.category)}</span>
-              <h3>${escapeHtml(p.name)}</h3>
-              <p class="desc">${escapeHtml(p.description)}</p>
-              <div class="card-foot">
-                <div><div class="price">${rp(p.price)}</div><div class="unit">per ${escapeHtml(p.unit)}</div></div>
-                <button type="button" class="btn btn-dark" onclick="event.stopPropagation(); addToCart('${encodeURIComponent(p.id)}', 1)">+ Tambah</button>
+            <div class="qty-row">
+              <span style="font-size:14px;font-weight:600;">Volume (${escapeHtml(product.unit)})</span>
+              <div class="qty-box">
+                <button type="button" onclick="changeQty(-1)">-</button>
+                <input id="detail-qty" type="number" min="1" value="1" onchange="setQty(this.value)" />
+                <button type="button" onclick="changeQty(1)">+</button>
               </div>
             </div>
-          </article>
-        `;
-      }).join("");
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;">
+              <span style="color:#64748b;">Subtotal</span>
+              <strong id="detail-subtotal">${rp(product.price)}</strong>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-dark" style="justify-content:center;padding:12px;" onclick="addCurrentToCart()">+ Tambah ke Keranjang</button>
+              <button type="button" class="btn btn-wa" onclick="orderDirectWA()">Tanya Produk via WhatsApp</button>
+            </div>
+          </div>
+        </article>`;
     }
 
-    function addToCart(id, qty) {
-      const decodedId = decodeURIComponent(id);
-      const f = cart.find((i) => i.id === decodedId);
-      if (f) f.qty += qty;
-      else cart.push({ id: decodedId, qty });
+    function changeQty(d) {
+      selectedQty = Math.max(1, selectedQty + d);
+      document.getElementById("detail-qty").value = selectedQty;
+      document.getElementById("detail-subtotal").textContent = rp(product.price * selectedQty);
+    }
+    function setQty(v) {
+      selectedQty = Math.max(1, parseInt(v, 10) || 1);
+      document.getElementById("detail-qty").value = selectedQty;
+      document.getElementById("detail-subtotal").textContent = rp(product.price * selectedQty);
+    }
+    function addCurrentToCart() {
+      if (!product) return;
+      const f = cart.find((i) => i.id === product.id);
+      if (f) f.qty += selectedQty; else cart.push({ id: product.id, qty: selectedQty });
       try { localStorage.setItem(CFG.cartKey, JSON.stringify(cart)); } catch (_) {}
       renderCart();
       toast("Ditambahkan ke keranjang");
     }
-
+    function orderDirectWA() {
+      if (!product) return;
+      const sub = product.price * selectedQty;
+      const msg = `Halo *${CFG.name}*, saya mau tanya:\n*${product.name}*\nVolume: ${selectedQty} ${product.unit}\nEstimasi: ${rp(sub)}`;
+      window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
     function updateCartQty(id, d) {
-      const f = cart.find((i) => i.id === id);
-      if (!f) return;
-      f.qty += d;
-      if (f.qty <= 0) cart = cart.filter((i) => i.id !== id);
+      const f = cart.find((i) => i.id === id); if (!f) return;
+      f.qty += d; if (f.qty <= 0) cart = cart.filter((i) => i.id !== id);
       try { localStorage.setItem(CFG.cartKey, JSON.stringify(cart)); } catch (_) {}
       renderCart();
     }
-
     function renderCart() {
       document.getElementById("cart-badge").textContent = cart.reduce((s, i) => s + (Number(i.qty) || 0), 0);
       if (!cart.length) {
         document.getElementById("cart-items").innerHTML = `<p style="color:#64748b;font-size:13px;text-align:center;margin-top:32px;">Keranjang masih kosong.</p>`;
-        document.getElementById("cart-total").textContent = rp(0);
-        return;
+        document.getElementById("cart-total").textContent = rp(0); return;
       }
       let grand = 0;
       document.getElementById("cart-items").innerHTML = cart.map((item) => {
-        const p = PRODUCTS.find((x) => x.id === item.id);
-        if (!p) return "";
-        const sub = p.price * item.qty;
-        grand += sub;
-        return `
-          <div class="cart-row">
-            <div class="cart-row-top">
-              <span>${escapeHtml(p.name)}</span>
-              <button type="button" class="filter-btn" style="padding:2px 8px;" onclick="updateCartQty('${p.id}', -${item.qty})">Hapus</button>
-            </div>
-            <div class="unit">${rp(p.price)} / ${escapeHtml(p.unit)}</div>
-            <div class="cart-row-foot">
-              <div class="qty-box">
-                <button type="button" onclick="updateCartQty('${p.id}', -1)">-</button>
-                <input type="text" readonly value="${item.qty} ${escapeHtml(p.unit)}" />
-                <button type="button" onclick="updateCartQty('${p.id}', 1)">+</button>
-              </div>
-              <strong>${rp(sub)}</strong>
-            </div>
-          </div>
-        `;
+        const p = PRODUCTS.find((x) => x.id === item.id); if (!p) return "";
+        const sub = p.price * item.qty; grand += sub;
+        return `<div class="cart-row"><div class="cart-row-top"><span>${escapeHtml(p.name)}</span><button type="button" class="filter-btn" style="padding:2px 8px;" onclick="updateCartQty('${p.id}', -${item.qty})">Hapus</button></div>
+          <div class="unit">${rp(p.price)} / ${escapeHtml(p.unit)}</div>
+          <div class="cart-row-foot"><div class="qty-box"><button type="button" onclick="updateCartQty('${p.id}', -1)">-</button><input type="text" readonly value="${item.qty} ${escapeHtml(p.unit)}" /><button type="button" onclick="updateCartQty('${p.id}', 1)">+</button></div><strong>${rp(sub)}</strong></div></div>`;
       }).join("");
       document.getElementById("cart-total").textContent = rp(grand);
     }
-
-    function toggleCart() {
-      document.getElementById("cart-drawer").classList.toggle("open");
-      document.getElementById("cart-backdrop").classList.toggle("open");
-    }
-
+    function toggleCart() { document.getElementById("cart-drawer").classList.toggle("open"); document.getElementById("cart-backdrop").classList.toggle("open"); }
     function checkoutWhatsApp() {
       if (!cart.length) return toast("Keranjang masih kosong");
       const note = document.getElementById("customer-note").value.trim();
       let grand = 0;
       const lines = [`Halo *${CFG.name}*, saya mau estimasi paket mezzanine:`, ""];
-      cart.forEach((item, i) => {
-        const p = PRODUCTS.find((x) => x.id === item.id);
-        if (!p) return;
-        const sub = p.price * item.qty;
-        grand += sub;
-        lines.push(`${i + 1}. *${p.name}* (${item.qty} ${p.unit}) = ${rp(sub)}`);
-      });
+      cart.forEach((item, i) => { const p = PRODUCTS.find((x) => x.id === item.id); if (!p) return; const sub = p.price * item.qty; grand += sub; lines.push(`${i + 1}. *${p.name}* (${item.qty} ${p.unit}) = ${rp(sub)}`); });
       lines.push("", `*Total Estimasi: ${rp(grand)}*`);
       if (note) lines.push(`Catatan: ${note}`);
       window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
     }
-
     function saveToPDF() {
       if (!cart.length) return toast("Keranjang masih kosong");
       const note = document.getElementById("customer-note").value.trim();
-      const tanggal = new Date().toLocaleDateString("id-ID", {
-        day: "2-digit", month: "long", year: "numeric"
-      });
+      const tanggal = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" });
       let grand = 0;
       const rows = cart.map((item, idx) => {
-        const p = PRODUCTS.find((x) => x.id === item.id);
-        if (!p) return "";
-        const sub = p.price * item.qty;
-        grand += sub;
-        return `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${escapeHtml(p.name)}</strong><br><span style="color:#64748b;font-size:12px;">${escapeHtml(p.category)}</span></td>
-            <td>${item.qty} ${escapeHtml(p.unit)}</td>
-            <td>${rp(p.price)} / ${escapeHtml(p.unit)}</td>
-            <td style="text-align:right;"><strong>${rp(sub)}</strong></td>
-          </tr>
-        `;
+        const p = PRODUCTS.find((x) => x.id === item.id); if (!p) return "";
+        const sub = p.price * item.qty; grand += sub;
+        return `<tr><td>${idx + 1}</td><td><strong>${escapeHtml(p.name)}</strong><br><span style="color:#64748b;font-size:12px;">${escapeHtml(p.category)}</span></td><td>${item.qty} ${escapeHtml(p.unit)}</td><td>${rp(p.price)} / ${escapeHtml(p.unit)}</td><td style="text-align:right;"><strong>${rp(sub)}</strong></td></tr>`;
       }).join("");
-
-      const sheet = document.getElementById("pdf-print-sheet");
-      sheet.innerHTML = `
-        <div class="pdf-head">
-          <div>
-            <h2 style="margin:0;">${escapeHtml(CFG.name)}</h2>
-            <div style="font-size:12px;color:#475569;">Jl. Sukasari No.113, Cimari, Cikoneng, Ciamis · WA 0821-3059-2290</div>
-          </div>
-          <div style="text-align:right;font-size:12px;">
-            <strong>Estimasi Keranjang</strong><br>
-            <span>${tanggal}</span>
-          </div>
-        </div>
-        <table class="pdf-table">
-          <thead>
-            <tr>
-              <th style="width:42px;">No</th>
-              <th>Item / Paket</th>
-              <th>Volume</th>
-              <th>Harga Satuan</th>
-              <th style="text-align:right;">Subtotal</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
+      document.getElementById("pdf-print-sheet").innerHTML = `<div class="pdf-head"><div><h2 style="margin:0;">${escapeHtml(CFG.name)}</h2><div style="font-size:12px;color:#475569;">Jl. Sukasari No.113, Cimari, Cikoneng, Ciamis · WA 0821-3059-2290</div></div><div style="text-align:right;font-size:12px;"><strong>Estimasi Keranjang</strong><br><span>${tanggal}</span></div></div>
+        <table class="pdf-table"><thead><tr><th style="width:42px;">No</th><th>Item / Paket</th><th>Volume</th><th>Harga Satuan</th><th style="text-align:right;">Subtotal</th></tr></thead><tbody>${rows}</tbody></table>
         <div class="pdf-total">Estimasi Total: ${rp(grand)}</div>
         ${note ? `<div class="pdf-note"><strong>Catatan / Lokasi Proyek:</strong> ${escapeHtml(note)}</div>` : ""}
-        <div class="pdf-foot">
-          Harga bersifat estimasi awal (menyesuaikan survei lokasi, akses material, dan kesepakatan termin/skema pembayaran).
-        </div>
-      `;
+        <div class="pdf-foot">Harga bersifat estimasi awal (menyesuaikan survei lokasi, akses material, dan kesepakatan termin/skema pembayaran).</div>`;
       window.print();
     }
 
-    document.title = `${CFG.name} — Katalog & Harga Paket Mezzanine`;
     document.getElementById("brand-name").textContent = CFG.name;
-    renderProducts();
+    renderDetail();
     renderCart();
   </script>
 </body>
