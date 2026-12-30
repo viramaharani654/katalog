@@ -433,6 +433,61 @@
       if (note) lines.push(`Catatan: ${note}`);
       window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
     }
+    function exportEstimasiPDF() {
+      if (!cart.length) return toast("Keranjang masih kosong");
+      const note = document.getElementById("customer-note").value.trim();
+      const tanggal = new Date().toLocaleDateString("id-ID", {
+        day: "2-digit", month: "long", year: "numeric"
+      });
+      let grand = 0;
+      const rows = cart.map((item, idx) => {
+        const p = PRODUCTS.find((x) => x.id === item.id);
+        if (!p) return "";
+        const sub = p.price * item.qty;
+        grand += sub;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${p.name}</strong><br><span style="color:#64748b;font-size:12px;">${p.category}</span></td>
+            <td>${item.qty} ${p.unit}</td>
+            <td>${rp(p.price)} / ${p.unit}</td>
+            <td style="text-align:right;"><strong>${rp(sub)}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      const sheet = document.getElementById("pdf-print-sheet");
+      sheet.innerHTML = `
+        <div class="pdf-head">
+          <div>
+            <h2 style="margin:0;">${CFG.name}</h2>
+            <div style="font-size:12px;color:#475569;">Jl. Sukasari No.113, Cimari, Cikoneng, Ciamis · WA 0821-3059-2290</div>
+          </div>
+          <div style="text-align:right;font-size:12px;">
+            <strong>Estimasi Keranjang</strong><br>
+            <span>${tanggal}</span>
+          </div>
+        </div>
+        <table class="pdf-table">
+          <thead>
+            <tr>
+              <th style="width:42px;">No</th>
+              <th>Item / Paket</th>
+              <th>Volume</th>
+              <th>Harga Satuan</th>
+              <th style="text-align:right;">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="pdf-total">Estimasi Total: ${rp(grand)}</div>
+        ${note ? `<div class="pdf-note"><strong>Catatan / Lokasi Proyek:</strong> ${note}</div>` : ""}
+        <div class="pdf-foot">
+          Harga bersifat estimasi awal (menyesuaikan survei lokasi, akses material, dan kesepakatan termin/skema pembayaran).
+        </div>
+      `;
+      window.print();
+    }
 
     document.title = `${CFG.name} — Katalog & Harga Paket Mezzanine`;
     document.getElementById("brand-name").textContent = CFG.name;
