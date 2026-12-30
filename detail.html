@@ -21,7 +21,6 @@
     .btn-dark { background: var(--ink); color: #fff; }
     .btn-wa { background: var(--wa); color: #fff; width: 100%; justify-content: center; padding: 12px; }
     .btn-pdf { background: var(--ink); color: #fff; width: 100%; justify-content: center; padding: 12px; margin-top: 8px; }
-    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--line); }
     .badge-count { background: var(--accent); color: var(--ink); border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 800; }
     .back-link { display: inline-flex; align-items: center; gap: 6px; margin: 20px 0 14px; color: #334155; text-decoration: none; font-size: 14px; font-weight: 600; }
     .detail-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
@@ -59,9 +58,25 @@
     .toast.show { opacity: 1; }
     #pdf-print-sheet { display: none; }
     @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+      }
       body > *:not(#pdf-print-sheet) { display: none !important; }
-      #pdf-print-sheet { display: block !important; padding: 24px; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: #0f172a; }
-      .pdf-head { display: flex; justify-content: space-between; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px; }
+      #pdf-print-sheet {
+        display: block !important;
+        padding: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        color: #0f172a;
+      }
+      .pdf-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+      }
       .pdf-table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
       .pdf-table th, .pdf-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
       .pdf-table th { background: #f1f5f9; }
@@ -74,13 +89,8 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="/katalog/">
-        <h1 id="brand-name">Berkah Jaya</h1>
-        <p>Detail Paket &amp; Estimasi Mezzanine</p>
-      </a>
-      <button type="button" class="btn btn-dark" onclick="toggleCart()">
-        <span>Keranjang</span><span class="badge-count" id="cart-badge">0</span>
-      </button>
+      <a class="brand" href="/katalog/"><h1 id="brand-name">Berkah Jaya</h1><p>Detail Paket &amp; Estimasi Mezzanine</p></a>
+      <button type="button" class="btn btn-dark" onclick="toggleCart()"><span>Keranjang</span><span class="badge-count" id="cart-badge">0</span></button>
     </div>
   </header>
 
@@ -91,18 +101,12 @@
 
   <div class="backdrop" id="cart-backdrop" onclick="toggleCart()"></div>
   <aside class="drawer" id="cart-drawer">
-    <div class="drawer-head">
-      <strong>Keranjang Estimasi</strong>
-      <button type="button" class="filter-btn" onclick="toggleCart()">Tutup</button>
-    </div>
+    <div class="drawer-head"><strong>Keranjang Estimasi</strong><button type="button" class="filter-btn" onclick="toggleCart()">Tutup</button></div>
     <div class="drawer-items" id="cart-items"></div>
     <div class="drawer-foot">
       <label for="customer-note" style="font-size:12px;color:#475569;font-weight:600;">Catatan / Lokasi Proyek</label>
       <input id="customer-note" type="text" placeholder="Contoh: Cikarang / Bekasi / Ciamis, ukuran 3x3 m" />
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <span style="font-size:13px;color:#475569;">Estimasi Total</span>
-        <strong id="cart-total" style="font-size:18px;">Rp 0</strong>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><span style="font-size:13px;color:#475569;">Estimasi Total</span><strong id="cart-total" style="font-size:18px;">Rp 0</strong></div>
       <button type="button" class="btn btn-wa" onclick="checkoutWhatsApp()">Pesan / Konsultasi via WhatsApp</button>
       <button type="button" class="btn btn-pdf" onclick="saveToPDF()">Save to PDF</button>
     </div>
@@ -119,10 +123,8 @@
     const currentId = params.get("id") || "";
     const product = PRODUCTS.find((p) => p.id === currentId);
     let selectedQty = 1;
-
     let cart = [];
     try { cart = JSON.parse(localStorage.getItem(CFG.cartKey) || "[]"); if (!Array.isArray(cart)) cart = []; } catch (_) { cart = []; }
-
     const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
     const toast = (m) => { const e = document.getElementById("toast"); e.textContent = m; e.classList.add("show"); setTimeout(() => e.classList.remove("show"), 1800); };
     const escapeHtml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -130,69 +132,43 @@
     function renderDetail() {
       const root = document.getElementById("detail-root");
       if (!product) {
-        root.innerHTML = `
-          <div class="not-found">
-            <h2>Produk tidak ditemukan</h2>
-            <p style="color:#64748b;margin-bottom:16px;">ID produk "${escapeHtml(currentId)}" tidak ada di data katalog.</p>
-            <a class="btn btn-dark" href="/katalog/">Lihat Semua Paket</a>
-          </div>`;
+        root.innerHTML = `<div class="not-found"><h2>Produk tidak ditemukan</h2><p style="color:#64748b;margin-bottom:16px;">ID produk "${escapeHtml(currentId)}" tidak ada di data katalog.</p><a class="btn btn-dark" href="/katalog/">Lihat Semua Paket</a></div>`;
         return;
       }
       document.title = `${product.name} — ${CFG.name}`;
       const hasImg = Boolean(product.image);
       const imgSrc = hasImg ? "/katalog/" + encodeURI(product.image) : "";
-      root.innerHTML = `
-        <article class="detail-card">
-          <div class="media ${hasImg ? "" : "hidden-img"}" style="background:${product.color || "#334155"};">
-            ${product.badge ? `<span class="tag">${escapeHtml(product.badge)}</span>` : ""}
-            ${hasImg ? `<img src="${imgSrc}" alt="${escapeHtml(product.name)}" onerror="this.parentElement.classList.add('hidden-img')" />` : ""}
-            <span>${escapeHtml(product.label || product.name)}</span>
+      root.innerHTML = `<article class="detail-card">
+        <div class="media ${hasImg ? "" : "hidden-img"}" style="background:${product.color || "#334155"};">
+          ${product.badge ? `<span class="tag">${escapeHtml(product.badge)}</span>` : ""}
+          ${hasImg ? `<img src="${imgSrc}" alt="${escapeHtml(product.name)}" onerror="this.parentElement.classList.add('hidden-img')" />` : ""}
+          <span>${escapeHtml(product.label || product.name)}</span>
+        </div>
+        <div class="info">
+          <span class="cat">${escapeHtml(product.category)}</span>
+          <h2>${escapeHtml(product.name)}</h2>
+          <p class="desc">${escapeHtml(product.description)}</p>
+          <div class="price-box"><div class="price">${rp(product.price)}</div><div class="unit">per ${escapeHtml(product.unit)}</div></div>
+          <div class="qty-row">
+            <span style="font-size:14px;font-weight:600;">Volume (${escapeHtml(product.unit)})</span>
+            <div class="qty-box"><button type="button" onclick="changeQty(-1)">-</button><input id="detail-qty" type="number" min="1" value="1" onchange="setQty(this.value)" /><button type="button" onclick="changeQty(1)">+</button></div>
           </div>
-          <div class="info">
-            <span class="cat">${escapeHtml(product.category)}</span>
-            <h2>${escapeHtml(product.name)}</h2>
-            <p class="desc">${escapeHtml(product.description)}</p>
-            <div class="price-box">
-              <div class="price">${rp(product.price)}</div>
-              <div class="unit">per ${escapeHtml(product.unit)}</div>
-            </div>
-            <div class="qty-row">
-              <span style="font-size:14px;font-weight:600;">Volume (${escapeHtml(product.unit)})</span>
-              <div class="qty-box">
-                <button type="button" onclick="changeQty(-1)">-</button>
-                <input id="detail-qty" type="number" min="1" value="1" onchange="setQty(this.value)" />
-                <button type="button" onclick="changeQty(1)">+</button>
-              </div>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;">
-              <span style="color:#64748b;">Subtotal</span>
-              <strong id="detail-subtotal">${rp(product.price)}</strong>
-            </div>
-            <div class="actions">
-              <button type="button" class="btn btn-dark" style="justify-content:center;padding:12px;" onclick="addCurrentToCart()">+ Tambah ke Keranjang</button>
-              <button type="button" class="btn btn-wa" onclick="orderDirectWA()">Tanya Produk via WhatsApp</button>
-            </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;"><span style="color:#64748b;">Subtotal</span><strong id="detail-subtotal">${rp(product.price)}</strong></div>
+          <div class="actions">
+            <button type="button" class="btn btn-dark" style="justify-content:center;padding:12px;" onclick="addCurrentToCart()">+ Tambah ke Keranjang</button>
+            <button type="button" class="btn btn-wa" onclick="orderDirectWA()">Tanya Produk via WhatsApp</button>
           </div>
-        </article>`;
+        </div>
+      </article>`;
     }
-
-    function changeQty(d) {
-      selectedQty = Math.max(1, selectedQty + d);
-      document.getElementById("detail-qty").value = selectedQty;
-      document.getElementById("detail-subtotal").textContent = rp(product.price * selectedQty);
-    }
-    function setQty(v) {
-      selectedQty = Math.max(1, parseInt(v, 10) || 1);
-      document.getElementById("detail-qty").value = selectedQty;
-      document.getElementById("detail-subtotal").textContent = rp(product.price * selectedQty);
-    }
+    function changeQty(d) { selectedQty = Math.max(1, selectedQty + d); document.getElementById("detail-qty").value = selectedQty; document.getElementById("detail-subtotal").textContent = rp(product.price * selectedQty); }
+    function setQty(v) { selectedQty = Math.max(1, parseInt(v, 10) || 1); document.getElementById("detail-qty").value = selectedQty; document.getElementById("detail-subtotal").textContent = rp(product.price * selectedQty); }
     function addCurrentToCart() {
       if (!product) return;
       const f = cart.find((i) => i.id === product.id);
       if (f) f.qty += selectedQty; else cart.push({ id: product.id, qty: selectedQty });
       try { localStorage.setItem(CFG.cartKey, JSON.stringify(cart)); } catch (_) {}
-      renderCart();
-      toast("Ditambahkan ke keranjang");
+      renderCart(); toast("Ditambahkan ke keranjang");
     }
     function orderDirectWA() {
       if (!product) return;
@@ -243,17 +219,15 @@
         const sub = p.price * item.qty; grand += sub;
         return `<tr><td>${idx + 1}</td><td><strong>${escapeHtml(p.name)}</strong><br><span style="color:#64748b;font-size:12px;">${escapeHtml(p.category)}</span></td><td>${item.qty} ${escapeHtml(p.unit)}</td><td>${rp(p.price)} / ${escapeHtml(p.unit)}</td><td style="text-align:right;"><strong>${rp(sub)}</strong></td></tr>`;
       }).join("");
-      document.getElementById("pdf-print-sheet").innerHTML = `<div class="pdf-head"><div><h2 style="margin:0;">${escapeHtml(CFG.name)}</h2><div style="font-size:12px;color:#475569;">Jl. Sukasari No.113, Cimari, Cikoneng, Ciamis · WA 0821-3059-2290</div></div><div style="text-align:right;font-size:12px;"><strong>Estimasi Keranjang</strong><br><span>${tanggal}</span></div></div>
+      document.getElementById("pdf-print-sheet").innerHTML = `<div class="pdf-head"><div><h2 style="margin:0;">${escapeHtml(CFG.name)}</h2></div><div style="text-align:right;font-size:12px;"><strong>Estimasi Keranjang</strong><br><span>${tanggal}</span></div></div>
         <table class="pdf-table"><thead><tr><th style="width:42px;">No</th><th>Item / Paket</th><th>Volume</th><th>Harga Satuan</th><th style="text-align:right;">Subtotal</th></tr></thead><tbody>${rows}</tbody></table>
         <div class="pdf-total">Estimasi Total: ${rp(grand)}</div>
         ${note ? `<div class="pdf-note"><strong>Catatan / Lokasi Proyek:</strong> ${escapeHtml(note)}</div>` : ""}
         <div class="pdf-foot">Harga bersifat estimasi awal (menyesuaikan survei lokasi, akses material, dan kesepakatan termin/skema pembayaran).</div>`;
       window.print();
     }
-
     document.getElementById("brand-name").textContent = CFG.name;
-    renderDetail();
-    renderCart();
+    renderDetail(); renderCart();
   </script>
 </body>
 </html>
