@@ -32,7 +32,7 @@ window.BERKAH_JAYA_PRODUCTS = [
     badge: "Rekomendasi",
     color: "#0f766e",
     label: "WF / Kanal C + GRC",
-    image: "",
+    image: "wf1.webp",
     description: "Struktur baja kokoh, lantai GRC board 15mm / kalsifloor, minim getar.",
     specs: [
       "Struktur baja WF / Kanal C",
